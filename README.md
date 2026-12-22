@@ -500,7 +500,7 @@ powershell -ExecutionPolicy Bypass -File installer\Build-Setup.ps1
 المساهمات والأفكار مرحّب بها! سواء كنت تصلح خطأً أو تضيف ميزة لغوية أو تحسّن التوثيق:
 
 1. اعمل Fork للمستودع.
-2. أنشئ فرعًا لميزتك: `git checkout -b feature/اسم-الميزة`.
+2. أنشئ فرعًا لميزتك: `git checkout -b feature/my-feature`.
 3. أجرِ تعديلك، وأضف أو حدّث برنامج اختبار `.arb` إن أمكن.
 4. افتح Pull Request مع وصف واضح للتغيير والنتيجة المتوقعة.
 
