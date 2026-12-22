@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1400px; height: 450px; overflow: hidden; }
+  body {
+    font-family: "Dubai", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    background: #0b0b14;
+  }
+  .banner {
+    position: relative;
+    width: 1400px;
+    height: 450px;
+    overflow: hidden;
+    background:
+      radial-gradient(720px 420px at 88% 8%, rgba(137,180,250,.20), transparent 62%),
+      radial-gradient(620px 420px at 8% 100%, rgba(203,166,247,.19), transparent 62%),
+      radial-gradient(520px 340px at 46% 112%, rgba(166,227,161,.10), transparent 60%),
+      linear-gradient(135deg, #0b0b14 0%, #11111b 52%, #161622 100%);
+  }
+  /* geometric grid */
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(205,214,244,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(205,214,244,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 80%);
+            mask-image: radial-gradient(ellipse at 55% 45%, black 25%, transparent 82%);
+  }
+  /* ornamental eight-point stars */
+  .stars { position: absolute; inset: 0; opacity: .5; }
+  .glow-line {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, #89b4fa 20%, #cba6f7 50%, #a6e3a1 80%, transparent);
+    opacity: .85;
+  }
+  /* big watermark letter */
+  .watermark {
+    position: absolute; left: -90px; top: -150px;
+    font-family: "Dubai", "Noto Kufi Arabic", sans-serif;
+    font-weight: 700; font-size: 560px; line-height: 1;
+    color: rgba(205,214,244,.028);
+    transform: rotate(-8deg);
+    user-select: none;
+  }
+  .content {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 64px 0 58px;
+    gap: 36px;
+  }
+  /* ===== text side ===== */
+  .text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px 9px;
+    border-radius: 999px;
+    background: rgba(137,180,250,.10);
+    border: 1px solid rgba(137,180,250,.32);
+    color: #a9c6ff;
+    font-family: "Noto Kufi Arabic", "Dubai", sans-serif;
+    font-size: 15.5px; font-weight: 400;
+    letter-spacing: 0;
+  }
+  .pill .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #a6e3a1;
+    box-shadow: 0 0 0 4px rgba(166,227,161,.14), 0 0 14px rgba(166,227,161,.8);
+  }
+  .brand-row { display: flex; align-items: center; gap: 22px; margin-top: 20px; }
+  .mark {
+    width: 92px; height: 92px; flex: 0 0 92px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #89b4fa 0%, #b4befe 38%, #cba6f7 100%);
+    box-shadow: 0 18px 40px rgba(137,180,250,.28), inset 0 1px 0 rgba(255,255,255,.45);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .mark span {
+    font-family: "Dubai", "Noto Kufi Arabic", sans-serif;
+    font-weight: 700; font-size: 62px; line-height: 1;
+    color: #11111b;
+    transform: translateY(-4px);
+  }
+  .mark::after {
+    content: ""; position: absolute; inset: 7px;
+    border: 1.5px solid rgba(17,17,27,.22); border-radius: 17px;
+  }
+  h1 {
+    font-family: "Dubai", "Noto Kufi Arabic", sans-serif;
+    font-weight: 700;
+    font-size: 86px;
+    line-height: 1.04;
+    color: #f5f5fa;
+    letter-spacing: -1px;
+    text-shadow: 0 6px 30px rgba(0,0,0,.35);
+    white-space: nowrap;
+  }
+  h1 .accent {
+    background: linear-gradient(100deg, #89b4fa 0%, #cba6f7 55%, #f5c2e7 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h1 .g11 {
+    display: inline-block; vertical-align: middle;
+    font-size: 40px; font-weight: 700;
+    padding: 5px 16px 7px;
+    margin-right: 14px;
+    border-radius: 14px;
+    color: #11111b;
+    background: linear-gradient(145deg, #a6e3a1, #94e2d5);
+    transform: translateY(-12px);
+    box-shadow: 0 10px 24px rgba(166,227,161,.25);
+    letter-spacing: 0;
+  }
+  .tagline {
+    margin-top: 8px;
+    font-size: 27px;
+    line-height: 1.55;
+    color: #cdd6f4;
+    font-weight: 400;
+  }
+  .tagline b { color: #f9e2af; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; direction: rtl; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px 7px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.09);
+    color: #bac2de;
+    font-size: 16px;
+    font-family: "Noto Sans Arabic", "Dubai", sans-serif;
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  /* ===== code card side ===== */
+  .card-wrap { position: relative; width: 498px; flex: 0 0 498px; direction: ltr; }
+  .card {
+    position: relative;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(24,24,37,.96), rgba(17,17,27,.98));
+    border: 1px solid rgba(205,214,244,.13);
+    box-shadow: 0 34px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06);
+    transform: rotate(-2deg);
+    overflow: hidden;
+  }
+  .titlebar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 18px 12px;
+    background: rgba(255,255,255,.035);
+    border-bottom: 1px solid rgba(205,214,244,.08);
+  }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: #f38ba8; }
+  .dots i:nth-child(2) { background: #f9e2af; }
+  .dots i:nth-child(3) { background: #a6e3a1; }
+  .fname {
+    direction: ltr;
+    font-family: "Noto Sans Arabic", "Dubai", sans-serif;
+    font-size: 14.5px; color: #9399b2;
+  }
+  .brace { unicode-bidi: isolate; direction: ltr; }
+  .code {
+    padding: 18px 24px 22px;
+    direction: rtl; text-align: right;
+    font-family: "Cascadia Mono", "Dubai", "Noto Sans Arabic", monospace;
+    font-size: 17.5px;
+    line-height: 1.72;
+    color: #cdd6f4;
+    white-space: pre;
+  }
+  .kw { color: #cba6f7; }
+  .fn { color: #89b4fa; }
+  .id { color: #cdd6f4; }
+  .num { color: #fab387; }
+  .str { color: #a6e3a1; }
+  .cm { color: #6c7086; }
+  .op { color: #94e2d5; }
+  .out-chip {
+    position: absolute; left: -22px; bottom: -26px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 20px 13px 18px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #1e1e2e, #181825);
+    border: 1px solid rgba(166,227,161,.35);
+    box-shadow: 0 18px 40px rgba(0,0,0,.5), 0 0 34px rgba(166,227,161,.12);
+    transform: rotate(2deg);
+    direction: rtl;
+  }
+  .out-chip .check {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(166,227,161,.16);
+    border: 1px solid rgba(166,227,161,.5);
+    color: #a6e3a1; font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", sans-serif;
+  }
+  .out-chip .lbl { font-family: "Noto Sans Arabic", "Dubai", sans-serif; font-size: 15px; color: #a6adc8; }
+  .out-chip .val { font-family: "Cascadia Mono", monospace; font-size: 26px; font-weight: 700; color: #a6e3a1; direction: ltr; }
+  .floating-badge {
+    position: absolute; left: -16px; top: -12px;
+    padding: 8px 16px 9px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    color: #11111b;
+    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-size: 15px; font-weight: 700;
+    letter-spacing: .5px;
+    transform: rotate(4deg);
+    box-shadow: 0 14px 30px rgba(137,180,250,.35);
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="grid"></div>
+    <svg class="stars" width="1400" height="450" viewBox="0 0 1400 450" fill="none">
+      <defs>
+        <pattern id="star8" width="120" height="120" patternUnits="userSpaceOnUse">
+          <g stroke="#89b4fa" stroke-opacity="0.10" stroke-width="1">
+            <rect x="38" y="38" width="44" height="44" />
+            <rect x="38" y="38" width="44" height="44" transform="rotate(45 60 60)" />
+            <circle cx="60" cy="60" r="30" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="1400" height="450" fill="url(#star8)" opacity="0.55"/>
+    </svg>
+    <div class="watermark">ض</div>
+    <div class="content">
+      <div class="text">
+        <div class="pill"><span class="dot"></span> مشروع مقرر المترجمات &nbsp;·&nbsp; المجموعة G11</div>
+        <div class="brand-row">
+          <div class="mark"><span>ض</span></div>
+          <h1>المترجم <span class="accent">العربي</span><span class="g11">G11</span></h1>
+        </div>
+        <div class="tagline">اكتب بلغة الضاد… وشاهدها وهي تتحوّل من <b>نصٍّ</b> إلى <b>تنفيذ</b>.</div>
+        <div class="chips">
+          <span class="chip"><i style="background:#f9e2af"></i> محلل معجمي</span>
+          <span class="chip"><i style="background:#89b4fa"></i> محلل نحوي</span>
+          <span class="chip"><i style="background:#cba6f7"></i> محلل دلالي</span>
+          <span class="chip"><i style="background:#fab387"></i> كود وسيط</span>
+          <span class="chip"><i style="background:#f38ba8"></i> Assembly &amp; IL</span>
+          <span class="chip"><i style="background:#a6e3a1"></i> مفسّر تنفيذي</span>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="floating-badge">.arb</div>
+        <div class="card">
+          <div class="titlebar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="fname">المضروب.arb</div>
+          </div>
+          <div class="code"><span class="kw">برنامج</span> <span class="id">المضروب</span> <span class="op">؛</span>
+<span class="kw">متغير</span>
+    <span class="id">النتيجة</span><span class="op">،</span> <span class="id">ع</span> <span class="op">:</span> <span class="fn">صحيح</span> <span class="op">؛</span>
+<span class="op brace">{</span>
+    <span class="id">النتيجة</span> <span class="op">=</span> <span class="num">1</span> <span class="op">؛</span>
+    <span class="kw">كرر</span><span class="op">(</span><span class="id">ع</span> <span class="op">=</span> <span class="num">1</span> <span class="kw">الى</span> <span class="num">5</span><span class="op">)</span> <span class="op brace">{</span>
+        <span class="id">النتيجة</span> <span class="op">=</span> <span class="id">النتيجة</span> <span class="op">*</span> <span class="id">ع</span> <span class="op">؛</span>
+    <span class="op brace">}</span>
+    <span class="fn">اطبع</span><span class="op">(</span><span class="id">النتيجة</span><span class="op">)</span> <span class="op">؛</span>  <span class="cm">// 120</span>
+<span class="op brace">}</span> <span class="op">.</span></div>
+        </div>
+        <div class="out-chip">
+          <div class="check">✓</div>
+          <div>
+            <div class="lbl">مخرجات التشغيل</div>
+            <div class="val">120</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="glow-line"></div>
+  </div>
+</body>
+</html>

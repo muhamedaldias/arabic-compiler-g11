@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1120px; height: 900px; overflow: hidden; background: transparent; }
+  body { font-family: "Dubai", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+  .panel {
+    position: relative;
+    width: 1120px; height: 900px;
+    padding: 40px 46px 34px;
+    background:
+      radial-gradient(620px 360px at 92% 0%, rgba(137,180,250,.18), transparent 62%),
+      radial-gradient(560px 380px at 4% 100%, rgba(203,166,247,.16), transparent 62%),
+      linear-gradient(145deg, #0c0c15 0%, #11111b 50%, #15151f 100%);
+    border: 1px solid rgba(205,214,244,.13);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(205,214,244,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(205,214,244,.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 10%, transparent 78%);
+            mask-image: radial-gradient(ellipse at 50% 30%, black 10%, transparent 78%);
+    pointer-events: none;
+  }
+  .topbar {
+    position: relative;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: "Noto Kufi Arabic", "Dubai", sans-serif;
+    font-size: 14px; color: #89b4fa;
+    padding: 6px 14px 7px;
+    border-radius: 999px;
+    background: rgba(137,180,250,.10);
+    border: 1px solid rgba(137,180,250,.28);
+    margin-bottom: 12px;
+  }
+  .kicker i { width: 8px; height: 8px; border-radius: 50%; background: #89b4fa; box-shadow: 0 0 12px #89b4fa; }
+  h2 {
+    font-family: "Dubai", "Noto Kufi Arabic", sans-serif;
+    font-weight: 700; font-size: 43px; line-height: 1.15; color: #f5f5fa;
+    letter-spacing: -0.5px;
+  }
+  h2 .grad {
+    background: linear-gradient(100deg, #89b4fa, #cba6f7 60%, #f5c2e7);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin-top: 8px; font-size: 19px; color: #a6adc8; line-height: 1.5; }
+  .legend {
+    flex: 0 0 auto; display: flex; gap: 10px; margin-top: 8px;
+  }
+  .legend .lg {
+    text-align: center; padding: 10px 16px 11px; border-radius: 14px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  }
+  .legend .num { font-family: "Cascadia Mono", monospace; font-size: 25px; font-weight: 700; color: #89b4fa; line-height: 1.1; direction: ltr; }
+  .legend .lbl { font-size: 13.5px; color: #a6adc8; margin-top: 2px; }
+  .timeline { position: relative; display: flex; flex-direction: column; gap: 11px; }
+  .timeline::before {
+    content: ""; position: absolute; right: 22px; top: 20px; bottom: 20px; width: 2px;
+    background: linear-gradient(180deg, rgba(137,180,250,.6), rgba(203,166,247,.55) 35%, rgba(249,226,175,.5) 55%, rgba(243,139,168,.5) 75%, rgba(166,227,161,.6));
+    opacity: .45;
+    z-index: 0;
+  }
+  .stage { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
+  .node {
+    flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Cascadia Mono", monospace; font-size: 15px; font-weight: 700;
+    color: #11111b; direction: ltr;
+    box-shadow: 0 0 0 5px #10101a, 0 0 22px var(--glow);
+  }
+  .card {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 14px;
+    padding: 11px 16px 11px 18px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,.048), rgba(255,255,255,.026));
+    border: 1px solid rgba(205,214,244,.085);
+    min-height: 64px;
+  }
+  .ico {
+    flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--tint);
+    border: 1px solid var(--edge);
+    color: var(--c);
+  }
+  .ico svg { width: 21px; height: 21px; }
+  .main { flex: 1; min-width: 0; }
+  .title-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .title { font-family: "Dubai", "Noto Kufi Arabic", sans-serif; font-weight: 700; font-size: 22.5px; color: #f5f5fa; line-height: 1.25; }
+  .file { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 13px; color: #7f849c; direction: ltr; unicode-bidi: isolate; }
+  .desc { margin-top: 2px; font-size: 15.5px; color: #a6adc8; line-height: 1.45; }
+  .out {
+    flex: 0 0 auto; text-align: left; padding-right: 16px;
+    border-right: 1px dashed rgba(205,214,244,.14);
+    margin-right: 4px;
+  }
+  .out .ol { font-family: "Noto Kufi Arabic", "Dubai", sans-serif; font-size: 11.5px; color: #6c7086; margin-bottom: 1px; letter-spacing: .3px; }
+  .out .ov { font-size: 14.5px; color: var(--c); font-weight: 500; white-space: nowrap; }
+  .out .ov code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 13px; direction: ltr; unicode-bidi: isolate; background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 5px; }
+  .footer {
+    position: relative;
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 16px; padding-right: 60px;
+    font-size: 15px; color: #9399b2;
+  }
+  .footer .dot { width: 6px; height: 6px; border-radius: 50%; background: #a6e3a1; box-shadow: 0 0 10px rgba(166,227,161,.8); flex: 0 0 auto; }
+  .footer code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 13.5px; color: #a6e3a1; direction: ltr; unicode-bidi: isolate; background: rgba(166,227,161,.09); border: 1px solid rgba(166,227,161,.2); padding: 1px 7px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="grid"></div>
+  <div class="topbar">
+    <div>
+      <div class="kicker"><i></i> خط أنابيب الترجمة</div>
+      <h2>رحلة البرنامج: من <span class="grad">نصٍّ عربي</span> إلى تنفيذ</h2>
+      <div class="sub">سبع محطات مستقلّة، لكلٍّ منها مسؤولية واضحة ومخرجات قابلة للفحص.</div>
+    </div>
+    <div class="legend">
+      <div class="lg"><div class="num">6</div><div class="lbl">مراحل ترجمة</div></div>
+      <div class="lg"><div class="num">12</div><div class="lbl">برنامج اختبار</div></div>
+      <div class="lg"><div class="num">100M</div><div class="lbl">حدّ خطوات التنفيذ</div></div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <!-- 01 -->
+    <div class="stage" style="--c:#89b4fa; --tint:rgba(137,180,250,.14); --edge:rgba(137,180,250,.35); --glow:rgba(137,180,250,.35)">
+      <div class="node" style="background:linear-gradient(145deg,#89b4fa,#b4befe)">01</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">النص المصدر</span><span class="file">program.arb</span></div>
+          <div class="desc">ملف لغة عربية خالص: كلمات محجوزة، تعليقات، نصوص، وأرقام عربية أو هندية.</div>
+        </div>
+        <div class="out"><div class="ol">المدخل</div><div class="ov">نصّ خام بترميز UTF-8</div></div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="stage" style="--c:#cba6f7; --tint:rgba(203,166,247,.14); --edge:rgba(203,166,247,.35); --glow:rgba(203,166,247,.32)">
+      <div class="node" style="background:linear-gradient(145deg,#cba6f7,#f5c2e7)">02</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">المحلل المعجمي</span><span class="file">Lexer.cs</span></div>
+          <div class="desc">يقطّع النص إلى رموز مع السطر والعمود، ويطبّع التشكيل والأرقام العربية.</div>
+        </div>
+        <div class="out"><div class="ol">المخرجات</div><div class="ov">رموز <code>Tokens</code></div></div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="stage" style="--c:#f9e2af; --tint:rgba(249,226,175,.13); --edge:rgba(249,226,175,.32); --glow:rgba(249,226,175,.25)">
+      <div class="node" style="background:linear-gradient(145deg,#f9e2af,#fab387)">03</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">المحلل النحوي</span><span class="file">Parser.cs</span></div>
+          <div class="desc">نزول عودي يبني شجرة الإعراب، مع استرداد من الأخطاء ومتابعة الفحص.</div>
+        </div>
+        <div class="out"><div class="ol">المخرجات</div><div class="ov">شجرة <code>AST</code></div></div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="stage" style="--c:#fab387; --tint:rgba(250,179,135,.13); --edge:rgba(250,179,135,.32); --glow:rgba(250,179,135,.25)">
+      <div class="node" style="background:linear-gradient(145deg,#fab387,#f38ba8)">04</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">المحلل الدلالي</span><span class="file">SemanticAnalyzer.cs</span></div>
+          <div class="desc">جداول رموز بنطاقات متداخلة، فحص أنواع وتعريفات، تحذيرات ذكية.</div>
+        </div>
+        <div class="out"><div class="ol">المخرجات</div><div class="ov">جدول رموز + تقرير أخطاء</div></div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="stage" style="--c:#f38ba8; --tint:rgba(243,139,168,.13); --edge:rgba(243,139,168,.32); --glow:rgba(243,139,168,.25)">
+      <div class="node" style="background:linear-gradient(145deg,#f38ba8,#eba0ac)">05</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">مولّد الكود الوسيط</span><span class="file">IntermediateCodeGenerator.cs</span></div>
+          <div class="desc">يحوّل الشجرة إلى تعليمات ثلاثية العناوين (TAC) بلغة قريبة من الآلة.</div>
+        </div>
+        <div class="out"><div class="ol">المخرجات</div><div class="ov">تعليمات <code>TAC</code></div></div>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="stage" style="--c:#94e2d5; --tint:rgba(148,226,213,.13); --edge:rgba(148,226,213,.32); --glow:rgba(148,226,213,.25)">
+      <div class="node" style="background:linear-gradient(145deg,#94e2d5,#a6e3a1)">06</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="10" y="10" width="4" height="4"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">مولّد التجميع</span><span class="file">AssemblyGenerator.cs</span></div>
+          <div class="desc">يولّد Assembly x86 نصيًا وكود .NET IL (لمجموعة فرعية من البرامج).</div>
+        </div>
+        <div class="out"><div class="ol">المخرجات</div><div class="ov">x86 + <code>IL</code></div></div>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="stage" style="--c:#a6e3a1; --tint:rgba(166,227,161,.14); --edge:rgba(166,227,161,.36); --glow:rgba(166,227,161,.3)">
+      <div class="node" style="background:linear-gradient(145deg,#a6e3a1,#94e2d5)">07</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5-12-7.5z"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">المفسّر — التنفيذ</span><span class="file">Interpreter.cs</span></div>
+          <div class="desc">ينفّذ الشجرة مباشرة بعد نجاح الفحوصات، مع قوائم وسجلات وتمرير بالمرجع.</div>
+        </div>
+        <div class="out"><div class="ol">المخرجات</div><div class="ov">تنفيذ فوري <code>--run</code></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="dot"></span>
+    <span>كل المحطات مستقلّة وقابلة للاختبار، ويمكن تصدير مخرجاتها النصية كاملةً عبر <code>--json-output DIR</code></span>
+  </div>
+</div>
+</body>
+</html>
