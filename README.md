@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="المترجم العربي G11 — لغة برمجة عربية كاملة" width="100%" />
+  <img src="docs/assets/banner-en.png" alt="Arabic Compiler G11 — a complete Arabic-first programming language" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest"><img src="https://img.shields.io/github/v/release/muhamedaldias/arabic-compiler-g11?style=for-the-badge&color=89b4fa&label=Release" alt="أحدث إصدار" /></a>
+  <a href="https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest"><img src="https://img.shields.io/github/v/release/muhamedaldias/arabic-compiler-g11?style=for-the-badge&color=89b4fa&label=Release" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/.NET-6.0-512BD4?style=for-the-badge" alt=".NET 6.0" />
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge" alt="Windows 10 | 11" />
   <img src="https://img.shields.io/badge/Language-Arabic%20%28.arb%29-0ea5e9?style=for-the-badge" alt="Arabic (.arb)" />
@@ -11,83 +11,85 @@
 </p>
 
 <p align="center">
-  <a href="#quickstart"><b>⬇️ تحميل المثبّت</b></a>
-  &nbsp;·&nbsp;
-  <a href="#language"><b>📖 دليل اللغة</b></a>
-  &nbsp;·&nbsp;
-  <a href="#pipeline"><b>🧬 خط أنابيب الترجمة</b></a>
-  &nbsp;·&nbsp;
-  <a href="#build"><b>🛠️ البناء من المصدر</b></a>
+  <a href="README.ar.md" title="Read this README in Arabic"><img src="docs/assets/btn-ar.svg" alt="اقرأ بالعربية — Read in Arabic" height="46" /></a>
 </p>
 
-<div dir="rtl">
+<p align="center">
+  <a href="#quickstart"><b>⬇️ Download installer</b></a>
+  &nbsp;·&nbsp;
+  <a href="#language"><b>📖 Language guide</b></a>
+  &nbsp;·&nbsp;
+  <a href="#pipeline"><b>🧬 Compilation pipeline</b></a>
+  &nbsp;·&nbsp;
+  <a href="#build"><b>🛠️ Build from source</b></a>
+</p>
 
-> **«اكتب بلغة الضاد… وشاهدها وهي تتحوّل من نصٍّ إلى تنفيذ.»**
+> **"Write in the language of Dād — and watch it turn from text into execution."**
 
-**المترجم العربي G11** مشروع متكامل لمقرر المترجمات يقدّم **لغة برمجة عربية خالصة** بامتداد `.arb`: كلمات محجوزة عربية، أنواع بيانات، إجراءات، قوائم وسجلات، ورسائل خطأ بالعربية. خلف الواجهة يعمل خط أنابيب ترجمة كامل من **ست مراحل** — محلل معجمي، محلل نحوي، محلل دلالي، مولّد كود وسيط (TAC)، مولّد Assembly x86، ومولّد .NET IL — يليه **مفسّر تنفيذي** يشغّل البرنامج فعليًا، ومحرر رسومي عربي متكامل، ومثبّت لويندوز بملف واحد يعمل دون إنترنت ودون صلاحيات مدير.
+**Arabic Compiler G11** is a complete compilers-course project that delivers a **pure Arabic programming language** with the `.arb` extension: Arabic keywords, data types, procedures, lists and records, and error messages in Arabic. Behind the scenes runs a full **six-stage compilation pipeline** — lexer, parser, semantic analyzer, intermediate code (TAC) generator, x86 assembly generator, and .NET IL generator — followed by an **execution interpreter** that actually runs the program, a full-featured Arabic graphical editor, and a single-file Windows installer that works offline and without administrator privileges.
 
-**نظرة سريعة:** `6 مراحل ترجمة` · `7,178 سطر C#` · `12 برنامج اختبار` · `32 كلمة محجوزة` · `0 تبعيات خارجية`
+**At a glance:** `6 compile stages` · `7,178 lines of C#` · `12 test programs` · `32 keywords` · `0 external dependencies`
 
-**خريطة القراءة:** [نظرة عامة](#about) · [خط أنابيب الترجمة](#pipeline) · [المزايا](#features) · [لمحة عن اللغة](#language) · [الواجهة واللقطات](#screenshots) · [البدء السريع](#quickstart) · [برامج الاختبار](#tests) · [بنية المشروع](#structure) · [البناء من المصدر](#build) · [خارطة الطريق](#roadmap) · [المساهمة](#contributing) · [الترخيص](#license)
+**Reading map:** [Overview](#about) · [Compilation pipeline](#pipeline) · [Features](#features) · [Language at a glance](#language) · [Interface & screenshots](#screenshots) · [Quick start](#quickstart) · [Test programs](#tests) · [Project structure](#structure) · [Building from source](#build) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license)
 
 ---
 
 <a id="about"></a>
 
-## 🧩 نظرة عامة
+## 🧩 Overview
 
-تعلّم المترجمات يبدأ عادةً من أمثلة إنجليزية بعيدة عن لغة الطالب. يقلب **G11** هذه المعادلة: اللغة نفسها عربية، والكلمات المحجوزة عربية، والأخطاء تُشرح بالعربية، وكل مرحلة من مراحل الترجمة **قابلة للفحص بصريًا ونصيًا**؛ فالمستخدم يرى كيف يتحوّل برنامجه من نصٍّ إلى رموز، ثم شجرة، ثم جدول رموز، ثم كود وسيط، ثم Assembly وIL، ثم مخرجات فعلية.
+Learning compilers usually starts from English examples far removed from the student's own language. **G11** flips that equation: the language itself is Arabic, the keywords are Arabic, errors are explained in Arabic, and every single compilation stage is **inspectable both visually and textually** — you watch your program travel from text to tokens, to a tree, to a symbol table, to intermediate code, to assembly and IL, and finally to real output.
 
-| البند | التفاصيل |
+| Item | Details |
 |---|---|
-| **اللغة** | لغة برمجة عربية تعليمية بامتداد `.arb` |
-| **المنصة** | Windows 10 / 11 (x64) |
-| **التقنيات** | C# · .NET 6 · WinForms · بدون أي حزم NuGet خارجية |
-| **المكوّنات** | مترجم سطر أوامر `compilers_l` + محرر رسومي `PREXE-G11` + مثبّت بملف واحد |
-| **المخرجات** | رموز، شجرة إعراب، جدول رموز، TAC، x86، .NET IL، وتنفيذ فوري |
-| **الترخيص** | [MIT](LICENSE) |
+| **Language** | An educational Arabic programming language with the `.arb` extension |
+| **Platform** | Windows 10 / 11 (x64) |
+| **Tech stack** | C# · .NET 6 · WinForms · zero external NuGet packages |
+| **Components** | Command-line compiler `compilers_l` + graphical editor `PREXE-G11` + single-file installer |
+| **Outputs** | Tokens, parse tree, symbol table, TAC, x86, .NET IL, and immediate execution |
+| **License** | [MIT](LICENSE) |
 
-يتكوّن المشروع من أربع ركائز:
+The project rests on four pillars:
 
-| المكوّن | الدور |
+| Component | Role |
 |---|---|
-| **`compilers_l`** | المترجم متعدد المراحل + المفسّر + مولّدات x86 وIL، وواجهة سطر أوامر بأربعة أوضاع تشغيل. |
-| **`ArabicCompilerEditor`** | محرر `PREXE-G11`: تلوين نحوي، إكمال تلقائي، أرقام أسطر، ترجمة وتشغيل، وتبويبات لكل مرحلة. |
-| **`installer`** | مثبّت مخصص بملف واحد يُبنى بأدوات ويندوز المدمجة فقط (`csc.exe`)، ويثبّت للمستخدم الحالي دون صلاحيات مدير. |
-| **`release`** | دليل النسخة المحمولة + 12 برنامج اختبار `.arb` + نموذج مخرجات Assembly وIL. |
+| **`compilers_l`** | Multi-stage compiler + interpreter + x86 and IL generators, with a command-line interface offering four run modes. |
+| **`ArabicCompilerEditor`** | The `PREXE-G11` editor: syntax highlighting, autocomplete, line numbers, compile and run, and one tab per stage. |
+| **`installer`** | A custom single-file installer built with built-in Windows tools only (`csc.exe`) that installs per-user without administrator privileges. |
+| **`release`** | The portable edition directory + 12 `.arb` test programs + sample Assembly and IL output. |
 
 ---
 
 <a id="pipeline"></a>
 
-## 🧬 خط أنابيب الترجمة
+## 🧬 Compilation Pipeline
 
 <p align="center">
-  <img src="docs/assets/pipeline.png" alt="خط أنابيب الترجمة في المترجم العربي G11" width="96%" />
+  <img src="docs/assets/pipeline-en.png" alt="The compilation pipeline of Arabic Compiler G11" width="96%" />
 </p>
 
-كل مرحلة ملف مستقل داخل `compilers_l`، ولها مسؤولية واحدة ومخرجات محددة. يمرّ البرنامج بالمراحل التالية بالترتيب:
+Each stage is an independent file inside `compilers_l` with a single responsibility and a well-defined output. A program passes through the following stages in order:
 
-| # | المرحلة | الملف | ما تفعله | المخرجات |
+| # | Stage | File | What it does | Output |
 |---|---|---|---|---|
-| 1 | التحليل المعجمي | `Lexer.cs` | تقطيع النص إلى رموز، تتبّع السطر والعمود، تطبيع الأرقام العربية-الهندية (٠–٩)، وتجاهل التعليقات `//` و`/* */` | رموز `Tokens` |
-| 2 | التحليل النحوي | `Parser.cs` | نزول عودي يبني شجرة الإعراب، مع استرداد من الأخطاء لمتابعة الفحص | شجرة `AST` (`Node.cs`) |
-| 3 | التحليل الدلالي | `SemanticAnalyzer.cs` | جداول رموز بنطاقات متداخلة، فحص الأنواع والتعريفات، وإصدار التحذيرات | جدول رموز + أخطاء وتحذيرات |
-| 4 | الكود الوسيط | `IntermediateCodeGenerator.cs` | تحويل الشجرة إلى تعليمات ثلاثية العناوين | `TAC` |
-| 5 | Assembly x86 | `AssemblyGenerator.cs` | توليد كود x86 نصي تعليمي يوضّح شكل الترجمة منخفضة المستوى | `output.asm` |
-| 6 | كود .NET IL | `AssemblyGenerator.cs` | توليد كود IL جاهز للتحويل إلى `.exe` عبر `ilasm.exe` (لمجموعة فرعية من البرامج) | `il_code.txt` |
-| ▶ | **التنفيذ** | `Interpreter.cs` | مفسّر شجري ينفّذ البرنامج فعليًا بعد نجاح الفحوصات، بحدّ أمان 100 مليون خطوة | مخرجات البرنامج (`--run`) |
+| 1 | Lexical analysis | `Lexer.cs` | Splits text into tokens, tracks line and column, normalizes Arabic-Indic digits (٠–٩), and skips `//` and `/* */` comments | `Tokens` |
+| 2 | Syntax analysis | `Parser.cs` | Recursive descent builds the parse tree, recovering from errors to keep checking | `AST` (`Node.cs`) |
+| 3 | Semantic analysis | `SemanticAnalyzer.cs` | Scoped symbol tables, type and declaration checks, and warnings | Symbol table + errors and warnings |
+| 4 | Intermediate code | `IntermediateCodeGenerator.cs` | Lowers the AST into three-address instructions | `TAC` |
+| 5 | x86 assembly | `AssemblyGenerator.cs` | Emits educational textual x86 assembly that shows what low-level code generation looks like | `output.asm` |
+| 6 | .NET IL code | `AssemblyGenerator.cs` | Generates IL ready to be turned into an `.exe` via `ilasm.exe` (for a subset of programs) | `il_code.txt` |
+| ▶ | **Execution** | `Interpreter.cs` | A tree-walking interpreter that actually runs the program once all checks pass, with a 100-million-step safety limit | Program output (`--run`) |
 
-**ملاحظات على التنفيذ:**
+**Implementation notes:**
 
-- **المفسّر** يدعم الإجراءات والمعاملات بالقيمة وبالمرجع (عبر aliasing حقيقي في إطار التنفيذ)، والقوائم بحدود سفلية صريحة أو من الصفر، والسجلات، وترقية `صحيح → حقيقي`، وقصر الدائرة في `&&` و`||`، والتحقق من تجاوز حدود الأعداد الصحيحة.
-- **القسمة:** `/` قسمة حقيقية دائمًا، بينما `\` قسمة صحيحة. والعمليات الحسابية تدعم أيضًا `%` و`^` (الأس)، و`+` يدمج النصوص.
-- **إمكانية الفحص:** وضع `--json-output DIR` يكتب مخرجات كل مرحلة في ملفات نصية منفصلة، وهذا هو نفس البروتوكول الذي يستخدمه المحرر لعرض التبويبات.
+- **Interpreter** — supports procedures and parameters by value and by reference (through real aliasing in the execution frame), lists with an explicit lower bound or zero-based, records, `صحيح → حقيقي` promotion, short-circuit `&&` and `||`, and integer overflow checking.
+- **Division** — `/` is always real division, while `\` is integer division. Arithmetic also supports `%` and `^` (exponentiation), and `+` concatenates strings.
+- **Inspectability** — `--json-output DIR` mode writes each stage's output to a separate text file; this is the same protocol the editor uses to populate its tabs.
 
 <div dir="ltr" align="left">
 
 ```text
-نص .arb ─▶ Lexer ─▶ Parser ─▶ SemanticAnalyzer ─▶ TAC ─▶ x86 + .NET IL
+.arb source ─▶ Lexer ─▶ Parser ─▶ SemanticAnalyzer ─▶ TAC ─▶ x86 + .NET IL
                                                       │
                                                       └─▶ Interpreter (--run)
 ```
@@ -98,30 +100,30 @@
 
 <a id="features"></a>
 
-## ✨ أبرز المزايا
+## ✨ Highlights
 
-| الميزة | ماذا تعني؟ |
+| Feature | What it means |
 |---|---|
-| 🌍 **عربية من الطرف الآخر** | الكلمات المحجوزة، أسماء الأنواع، الإدخال والإخراج، رسائل الأخطاء، والمخرجات — كلها بالعربية. |
-| 🧭 **شفافية كاملة للمراحل** | كل مرحلة تعرض مخرجاتها نصيًا، ويمكن تصديرها كلها دفعة واحدة عبر `--json-output`. |
-| ⚡ **تنفيذ فوري** | `--run` ينفّذ البرنامج فعليًا عبر المفسّر، مع دعم `اقرا` للقراءة من الكونسول و`اطبع` للطباعة. |
-| 🧱 **أنواع مركبة** | قوائم بحجم ثابت أو بمدى (`قائمة [5] من صحيح` / `قائمة [1..10] من صحيح`) وسجلات بحقول مسماة. |
-| 🔁 **معاملات بالقيمة وبالمرجع** | `بالقيمة` و`بالمرجع` مع تمرير فعلي بالمرجع للإجراءات في المفسّر. |
-| 🧮 **دلالات لغوية دقيقة** | `/` قسمة حقيقية و`\` صحيحة، `^` أس، `%` باقٍ، `+` لدمج النصوص، و`&&`/`||` بقصر دائرة. |
-| 🗣️ **تفاصيل عربية أصيلة** | الفاصلة المنقوطة `؛` والفاصلة `،` (مع قبول `;` و`,`)، أرقام `٠–٩`، وصيغ مقارنة معكوسة بصريًا: `=>` (≤)، `=<` (≥)، `=!` (≠). |
-| 🖥️ **محرر متكامل** | تلوين نحوي، إكمال تلقائي، أرقام أسطر، واختصارات، وتبويبات: المخرجات، الأخطاء، الكونسول، الرموز، شجرة التحليل، جدول الرموز، الكود الوسيط، Assembly & IL. |
-| 🧬 **مخرجات متعددة** | الكود الوسيط TAC + Assembly x86 + .NET IL في الترجمة الواحدة. |
-| 📦 **مثبّت بملف واحد** | ملف `Setup.exe` واحد (Stub + حزمة ZIP ملحقة)، بلا إنترنت وبلا صلاحيات مدير، مع اختصارات وربط `.arb` وإدخال إزالة في «التطبيقات والميزات». |
-| 🧪 **برامج اختبار جاهزة** | 12 برنامجًا تغطي اللغة من «مرحبًا بالعالم» إلى القوائم والسجلات والتمرير بالمرجع وكشف الأخطاء. |
-| 🪶 **بدون تبعيات خارجية** | لا حزم NuGet ولا مكتبات طرف ثالث: فقط .NET 6 BCL وWinForms. |
+| 🌍 **Arabic end to end** | Keywords, type names, input and output, error messages, and program output — all in Arabic. |
+| 🧭 **Full stage transparency** | Every stage prints its output as text, and all of it can be exported in one go with `--json-output`. |
+| ⚡ **Immediate execution** | `--run` actually executes the program through the interpreter, with `اقرا` for console input and `اطبع` for printing. |
+| 🧱 **Composite types** | Fixed-size or ranged lists (<code dir="rtl">قائمة [5] من صحيح</code> / <code dir="rtl">قائمة <span dir="ltr">[1..10]</span> من صحيح</code>) and records with named fields. |
+| 🔁 **By-value & by-reference parameters** | `بالقيمة` and `بالمرجع`, with real by-reference passing for procedures in the interpreter. |
+| 🧮 **Precise language semantics** | `/` is real division and `\` is integer division, `^` is exponentiation, `%` is remainder, `+` concatenates strings, and `&&`/`\|\|` short-circuit. |
+| 🗣️ **Authentic Arabic details** | The Arabic semicolon `؛` and comma `،` (Latin `;` and `,` are also accepted), `٠–٩` digits, and visually mirrored comparison operators: `=>` (≤), `=<` (≥), `=!` (≠). |
+| 🖥️ **Integrated editor** | Syntax highlighting, autocomplete, line numbers, shortcuts, and tabs for: Output, Errors, Console, Tokens, Parse Tree, Symbol Table, Intermediate Code, Assembly & IL. |
+| 🧬 **Multiple outputs** | TAC intermediate code + x86 assembly + .NET IL from a single compilation. |
+| 📦 **Single-file installer** | One `Setup.exe` (a stub with an appended ZIP package), no internet and no admin rights, with shortcuts, `.arb` file association, and an entry in "Apps & features". |
+| 🧪 **Ready-made test programs** | 12 programs covering the language from "Hello, world" to lists, records, by-reference passing, and error detection. |
+| 🪶 **Zero external dependencies** | No NuGet packages and no third-party libraries: just .NET 6 BCL and WinForms. |
 
 ---
 
 <a id="language"></a>
 
-## 🗣️ لمحة عن اللغة
+## 🗣️ Language at a Glance
 
-برنامج G11 يشبه إلى حدٍّ كبير بنية لغات مثل Pascal: رأس للبرنامج، تعريفات للأنواع والمتغيرات والإجراءات، ثم جسم البرنامج محصور بين `{ ... }` أو `ابدا ... نهاية`، وينتهي بنقطة `.`.
+A G11 program closely resembles the structure of languages like Pascal: a program header, type, variable and procedure declarations, then a program body enclosed in `{ ... }` or `ابدا ... نهاية`, ending with a dot `.`.
 
 <div dir="ltr" align="left">
 
@@ -134,46 +136,46 @@
 
 </div>
 
-### الأنواع
+### Types
 
-| النوع | الوصف | مثال |
+| Type | Description | Example |
 |---|---|---|
-| `صحيح` | عدد صحيح | `العداد : صحيح ؛` |
-| `حقيقي` | عدد حقيقي (عشري) | `المتوسط : حقيقي ؛` |
-| `منطقي` | قيمة منطقية: `صح` أو `خطا` | `علم : منطقي ؛` |
-| `حرفي` | حرف مفرد | `الحرف : حرفي ؛` |
-| `خيط_رمزي` | سلسلة نصية | `الاسم : خيط_رمزي ؛` |
-| `قائمة` | مصفوفة بحجم ثابت أو بمدى | `قائمة [5] من صحيح` أو `قائمة [1..10] من صحيح` |
-| `سجل` | بنية بحقول مسماة | `سجل { الاسم : خيط_رمزي ؛ العمر : صحيح }` |
+| `صحيح` | Integer | <code dir="rtl">العداد : صحيح ؛</code> |
+| `حقيقي` | Real (decimal) number | <code dir="rtl">المتوسط : حقيقي ؛</code> |
+| `منطقي` | Boolean value: `صح` or `خطا` | <code dir="rtl">علم : منطقي ؛</code> |
+| `حرفي` | Single character | <code dir="rtl">الحرف : حرفي ؛</code> |
+| `خيط_رمزي` | String | <code dir="rtl">الاسم : خيط_رمزي ؛</code> |
+| `قائمة` | Fixed-size or ranged array | <code dir="rtl">قائمة [5] من صحيح</code> or <code dir="rtl">قائمة <span dir="ltr">[1..10]</span> من صحيح</code> |
+| `سجل` | Record with named fields | <code dir="rtl">سجل { الاسم : خيط_رمزي ؛ العمر : صحيح }</code> |
 
-### الكلمات المحجوزة
+### Keywords
 
 <details>
-<summary><b>عرض الكلمات المحجوزة (32 كلمة) والقيم المنطقية</b></summary>
+<summary><b>Show the 32 keywords and boolean literals</b></summary>
 
-| الفئة | الكلمات |
+| Category | Words |
 |---|---|
-| بنية البرنامج | `برنامج` `متغير` `ثابت` `نوع` `ابدا` `نهاية` |
-| الأنواع | `صحيح` `حقيقي` `منطقي` `حرفي` `خيط_رمزي` |
-| الأنواع المركبة | `قائمة` `سجل` `من` |
-| الإجراءات | `اجراء` `بالقيمة` `بالمرجع` |
-| التحكم والحلقات | `اذا` `فان` `والا` `كرر` `طالما` `استمر` `اعد` `حتى` `الى` `اضف` |
-| الإدخال والإخراج | `اقرا` `اطبع` |
-| العمليات المنطقية | `و` `او` `ليس` |
-| قيم منطقية | `صح` `خطا` |
+| Program structure | `برنامج` `متغير` `ثابت` `نوع` `ابدا` `نهاية` |
+| Types | `صحيح` `حقيقي` `منطقي` `حرفي` `خيط_رمزي` |
+| Composite types | `قائمة` `سجل` `من` |
+| Procedures | `اجراء` `بالقيمة` `بالمرجع` |
+| Control flow & loops | `اذا` `فان` `والا` `كرر` `طالما` `استمر` `اعد` `حتى` `الى` `اضف` |
+| Input & output | `اقرا` `اطبع` |
+| Logical operators | `و` `او` `ليس` |
+| Boolean literals | `صح` `خطا` |
 
-> `صح` و`خطا` قيمتان منطقيتان جاهزتان (ليستا ضمن الكلمات المحجوزة الـ32).
+> `صح` and `خطا` are ready-made boolean values (not counted among the 32 keywords).
 
 </details>
 
-### الجمل الشرطية والحلقات
+### Conditionals and Loops
 
-| الصيغة | الوصف |
+| Form | Description |
 |---|---|
-| `اذا (شرط) فان { ... }` | شرط بسيط، مع دعم `والا اذا` و`والا` (اختياريًا تُفصل الجملة بـ `؛`). |
-| `طالما (شرط) استمر { ... }` | حلقة ما دام الشرط صحيحًا. |
-| `اعد { ... } حتى (شرط)` | حلقة تتنفّذ حتى يتحقق شرط الخروج. |
-| `كرر (ع = 1 الى 5) { ... }` | حلقة عدّ؛ ويمكن إضافة خطوة بـ `اضف 2`. |
+| <code dir="rtl">اذا (شرط) فان { ... }</code> | Simple conditional, with support for `والا اذا` and `والا` (the clause may optionally be separated by `؛`). |
+| <code dir="rtl">طالما (شرط) استمر { ... }</code> | Loop while the condition remains true. |
+| <code dir="rtl">اعد { ... } حتى (شرط)</code> | Loop that runs until the exit condition becomes true. |
+| <code dir="rtl">كرر (ع = 1 الى 5) { ... }</code> | Counting loop; a custom step can be added with `اضف 2`. |
 
 <div dir="ltr" align="left">
 
@@ -198,7 +200,7 @@
 
 </div>
 
-### الإجراءات والقوائم والسجلات
+### Procedures, Lists and Records
 
 <div dir="ltr" align="left">
 
@@ -223,81 +225,81 @@
 
 </div>
 
-### العمليات والتعليقات
+### Operators and Comments
 
-- **الحساب:** `+` `-` `*` `/` `\` `%` `^` (حيث `/` حقيقية و`\` صحيحة).
-- **المقارنات:** `==` `!=` `<` `>` `<=` `>=`، مع بدائل عربية/معكوسة بصريًا: `=>` (≤)، `=<` (≥)، `=!` (≠)، و`<>` (≠).
-- **المنطق:** `و` أو `&&`، `او` أو `||`، `ليس` أو `!`.
-- **الإدخال والإخراج:** `اقرا(س)` للقراءة من الكونسول، و`اطبع(س)` للطباعة، ويمكن طباعة عدة قيم بالفاصلة العربية: `اطبع(س، ص)`.
-- **التعليقات:** سطرية `// ...` وكتلية `/* ... */`.
-- **الترقيم:** `؛` و`،` و`.` العربية، مع قبول الفاصلة المنقوطة اللاتينية `;` كبديل.
+- **Arithmetic:** `+` `-` `*` `/` `\` `%` `^` (`/` is real division, `\` is integer division).
+- **Comparisons:** `==` `!=` `<` `>` `<=` `>=`, with Arabic / visually mirrored alternatives: `=>` (≤), `=<` (≥), `=!` (≠), and `<>` (≠).
+- **Logic:** `و` or `&&`, `او` or `||`, `ليس` or `!`.
+- **Input & output:** <code dir="rtl">اقرا(س)</code> reads from the console and <code dir="rtl">اطبع(س)</code> prints; several values can be printed with the Arabic comma: <code dir="rtl">اطبع(س، ص)</code>.
+- **Comments:** line comments `// ...` and block comments `/* ... */`.
+- **Punctuation:** the Arabic `؛`, `،`, and `.`, with the Latin semicolon `;` also accepted as an alternative.
 
 ---
 
 <a id="screenshots"></a>
 
-## 🖥️ الواجهة واللقطات
+## 🖥️ Interface & Screenshots
 
-**محرر `PREXE-G11`** بعد ترجمة برنامج تجريبي: الكود بألوان نحوية، وشجرة التحليل والرموز وجدول الرموز والكود الوسيط وAssembly & IL والكونسول في تبويبات منفصلة.
+**The `PREXE-G11` editor** after compiling a sample program: syntax-highlighted code, with the parse tree, tokens, symbol table, intermediate code, Assembly & IL, and console in separate tabs.
 
 <p align="center">
-  <img src="docs/assets/editor.png" alt="محرر PREXE-G11 أثناء ترجمة برنامج عربي" width="100%" />
+  <img src="docs/assets/editor.png" alt="The PREXE-G11 editor compiling an Arabic program" width="100%" />
 </p>
 
-**معاينة سطر الأوامر `compilers_l.exe`** — أوامر حقيقية بمخرجاتها الفعلية من برامج الاختبار عبر `--run` و`--json-output`، بتنسيق عرض أنيق:
+**`compilers_l.exe` command-line preview** — real commands with their actual output from the test programs via `--run` and `--json-output`, in a clean terminal layout:
 
 <p align="center">
-  <img src="docs/assets/terminal.png" alt="واجهة سطر الأوامر للمترجم العربي" width="96%" />
+  <img src="docs/assets/terminal-en.png" alt="The command-line interface of the Arabic compiler" width="96%" />
 </p>
 
 ---
 
 <a id="quickstart"></a>
 
-## 🚀 البدء السريع
+## 🚀 Quick Start
 
-**ملفات الإصدار `v1.0.0`** (من [صفحة الإصدارات](https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest)):
+**Release `v1.0.0` assets** (from the [Releases page](https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest)):
 
-| الملف | الحجم (تقريبًا) | الوصف |
+| File | Size (approx.) | Description |
 |---|---|---|
-| `ArabicCompilerG11-Setup.exe` | 87.8 MB | المثبّت الكامل: المحرر + المترجم + 12 برنامج اختبار + اختصارات + إزالة نظيفة |
-| `PREXE-G11.exe` | 146.6 MB | المحرر الرسومي (نسخة محمولة) |
-| `compilers_l.exe` | 59.9 MB | المترجم متعدد المراحل + المفسّر (نسخة محمولة) |
+| `ArabicCompilerG11-Setup.exe` | 87.8 MB | Full installer: editor + compiler + 12 test programs + shortcuts + clean uninstall |
+| `PREXE-G11.exe` | 146.6 MB | The graphical editor (portable) |
+| `compilers_l.exe` | 59.9 MB | The multi-stage compiler + interpreter (portable) |
 
-> بصمات `SHA-256` للملفات الثلاثة منشورة في ملاحظات الإصدار.
+> `SHA-256` checksums for all three files are published in the release notes.
 
-### الخيار الأول — المثبّت (موصى به)
+### Option 1 — Installer (recommended)
 
-1. حمّل **`ArabicCompilerG11-Setup.exe`** من [صفحة الإصدارات](https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest).
-2. شغّله واختر **نعم**. يتم التثبيت للمستخدم الحالي فقط، **بدون صلاحيات مدير**، في:
+1. Download **`ArabicCompilerG11-Setup.exe`** from the [Releases page](https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest).
+2. Run it and choose **Yes**. It installs for the current user only, **without administrator privileges**, into:
    `%LocalAppData%\Programs\ArabicCompilerG11`
-3. بعد التثبيت تحصل على:
-   - اختصار في قائمة ابدأ وآخر على سطح المكتب.
-   - ربط ملفات `.arb` بالمحرر (فتح بنقرة مزدوجة).
-   - إدخال «Arabic Compiler G11» في «التطبيقات والميزات» لإزالة نظيفة.
-   - 12 برنامج اختبار جاهزًا في مجلد `test_programs`.
+3. After installation you get:
+   - A Start menu shortcut and a desktop shortcut.
+   - `.arb` files associated with the editor (double-click to open).
+   - An "Arabic Compiler G11" entry in "Apps & features" for a clean uninstall.
+   - 12 ready-to-run test programs in the `test_programs` folder.
 
-لإزالة التثبيت لاحقًا: استخدم «التطبيقات والميزات» أو شغّل `Uninstall.bat` داخل مجلد التثبيت.
+To uninstall later: use "Apps & features" or run `Uninstall.bat` inside the installation folder.
 
-### الخيار الثاني — النسخة المحمولة
+### Option 2 — Portable edition
 
-حمّل `PREXE-G11.exe` و`compilers_l.exe` من [صفحة الإصدارات](https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest) وضعهما في المجلد نفسه (من المهم أن يبقيا متجاورين لأن المحرر يستدعي المترجم كبرنامج منفصل)، ثم شغّل `PREXE-G11.exe` مباشرةً. لا يحتاجان تثبيت .NET.
+Download `PREXE-G11.exe` and `compilers_l.exe` from the [Releases page](https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest) and put them in the same folder (they must stay next to each other, because the editor invokes the compiler as a separate process), then run `PREXE-G11.exe` directly. No .NET installation is required.
 
-### التشغيل داخل المحرر
+### Running from the editor
 
-- **▶ ترجم**: يستدعي المحرر المترجمَ ويعرض المخرجات كاملة في التبويبات.
-- **⏯ تشغيل**: يترجم ثم ينفّذ البرنامج فعليًا ويعرض مخرجاته في تبويب «الكونسول».
+- **▶ Compile**: the editor invokes the compiler and shows the full output in the tabs.
+- **⏯ Run**: compiles the program, executes it for real, and shows its output in the "Console" tab.
 
-### واجهة سطر الأوامر (CLI)
+### Command-line interface (CLI)
 
-| الأمر | الوظيفة |
+| Command | Purpose |
 |---|---|
-| `compilers_l.exe` | تشغيل العرض التجريبي المدمج وعرض جميع المراحل. |
-| `compilers_l.exe program.arb` | عرض جميع مراحل الترجمة للملف المحدد. |
-| `compilers_l.exe program.arb --run` | ترجمة البرنامج ثم تنفيذه فعليًا عبر المفسّر. |
-| `compilers_l.exe program.arb --json-output DIR` | كتابة ملفات كل المراحل في المجلد `DIR` وطباعة سطر الحالة. |
+| `compilers_l.exe` | Runs the built-in demo and displays every stage. |
+| `compilers_l.exe program.arb` | Displays all compilation stages for the given file. |
+| `compilers_l.exe program.arb --run` | Compiles the program and then actually executes it through the interpreter. |
+| `compilers_l.exe program.arb --json-output DIR` | Writes the files of every stage into the `DIR` folder and prints a status line. |
 
-ملفات وضع `--json-output`: `tokens.txt`، `parse_tree.txt`، `symbol_table.txt`، `tac.txt`، `assembly.txt`، `il_code.txt`، `errors.txt`، `summary.txt` — مع سطر الحالة `OK:<عدد الأخطاء>;exe=<الحالة>`.
+Files produced by `--json-output`: `tokens.txt`, `parse_tree.txt`, `symbol_table.txt`, `tac.txt`, `assembly.txt`, `il_code.txt`, `errors.txt`, `summary.txt` — plus the status line `OK:<error count>;exe=<status>`.
 
 <div dir="ltr" align="left">
 
@@ -307,9 +309,9 @@
 
 </div>
 
-مثال أعلاه ينفّذ `10_المضروب.arb` (يحسب مضروب 5) ويطبع مخرجاته ضمن قسم «مخرجات البرنامج» — الناتج `120`.
+The example above runs `10_المضروب.arb` (computes the factorial of 5) and prints its output under the "Program output" section — the result is `120`.
 
-> **توليد ملف EXE من كود IL:** عند نجاح الترجمة يُكتب كود IL في `il_code.txt`. لتحويله إلى ملف تنفيذي باستخدام `ilasm.exe` المدمج مع ويندوز:
+> **Producing an EXE from IL code:** on a successful compilation, IL code is written to `il_code.txt`. To turn it into an executable using the `ilasm.exe` bundled with Windows:
 >
 > <div dir="ltr" align="left">
 >
@@ -323,26 +325,26 @@
 
 <a id="tests"></a>
 
-## 🧪 برامج الاختبار
+## 🧪 Test Programs
 
-يحتوي `release/test_programs/` (وكذلك حزمة المثبّت) على 12 برنامجًا تغطي مسارات اللغة الأساسية. النتائج التالية **مُتحقَّق منها فعليًا** بتشغيل `compilers_l.exe` المضمَّن في الإصدار `v1.0.0` على كل برنامج عبر `--run`:
+`release/test_programs/` (and the installer package) contains 12 programs covering the core paths of the language. The results below are **actually verified** by running the `compilers_l.exe` bundled in release `v1.0.0` on every program with `--run`:
 
-| # | البرنامج | ماذا يختبر؟ | النتيجة الفعلية |
+| # | Program | What it tests | Actual output |
 |---|---|---|---|
-| 01 | `01_مرحبا_بالعالم.arb` | الطباعة والنصوص | `مرحبا بالعالم!` |
-| 02 | `02_تعبيرات_حسابية.arb` | أولوية العمليات الحسابية | `20` |
+| 01 | `01_مرحبا_بالعالم.arb` | Printing and strings | `مرحبا بالعالم!` |
+| 02 | `02_تعبيرات_حسابية.arb` | Arithmetic operator precedence | `20` |
 | 03 | `03_الجمل_الشرطية.arb` | `اذا` / `والا اذا` / `والا` | `جيد جدا` |
-| 04 | `04_الحلقات.arb` | الحلقات الثلاث: `طالما`، `كرر`، `اعد...حتى` | `1 2 3` ثم `1 2 3 4 5` |
-| 05 | `05_الاجراءات.arb` | تعريف إجراء واستدعاؤه | `16` |
-| 06 | `06_معاملات_منطقية.arb` | `&&` و`||` | `صح` ثم `صح` |
-| 07 | `07_برنامج_شامل.arb` | شرط داخل حلقة عدّ | `تكرار` × 5 |
-| 08 | `08_اخطاء_نحوية.arb` | كشف الأخطاء النحوية | 8 أخطاء (7 نحوية + 1 دلالي) ثم إيقاف التنفيذ |
-| 09 | `09_اخطاء_دلالية.arb` | عدم تطابق الأنواع | خطأ دلالي ثم إيقاف التنفيذ |
-| 10 | `10_المضروب.arb` | حلقة عدّ وعمليات ضرب | `120` |
-| 11 | `11_قوائم_وسجلات.arb` | قائمة، سجل، وصول بالفهرس والحقل | `6` ثم `أحمد` ثم `25` |
-| 12 | `12_تمرير_بالمرجع.arb` | تبديل قيمتين بمعاملين بالمرجع | `8` ثم `3` |
+| 04 | `04_الحلقات.arb` | All three loops: `طالما`, `كرر`, `اعد...حتى` | `1 2 3`, then `1 2 3 4 5` |
+| 05 | `05_الاجراءات.arb` | Declaring and calling a procedure | `16` |
+| 06 | `06_معاملات_منطقية.arb` | `&&` and `\|\|` | `صح`, then `صح` |
+| 07 | `07_برنامج_شامل.arb` | A conditional inside a counting loop | `تكرار` × 5 |
+| 08 | `08_اخطاء_نحوية.arb` | Syntax error detection | 8 errors (7 syntax + 1 semantic), then execution stops |
+| 09 | `09_اخطاء_دلالية.arb` | Type mismatch | A semantic error, then execution stops |
+| 10 | `10_المضروب.arb` | Counting loop and multiplication | `120` |
+| 11 | `11_قوائم_وسجلات.arb` | List, record, index and field access | `6`, then `أحمد`, then `25` |
+| 12 | `12_تمرير_بالمرجع.arb` | Swapping two values through by-reference parameters | `8`, then `3` |
 
-**مثال كامل — `10_المضروب.arb`:**
+**Full example — `10_المضروب.arb`:**
 
 <div dir="ltr" align="left">
 
@@ -366,59 +368,60 @@
 
 <a id="structure"></a>
 
-## 🧱 بنية المشروع
+## 🧱 Project Structure
 
 <div dir="ltr" align="left">
 
 ```text
 arabic-compiler-g11/
-├── compilers_l/                 # المترجم + المفسّر (Console, net6.0)
-│   ├── Lexer.cs                 # المحلل المعجمي
-│   ├── Parser.cs                # المحلل النحوي (نزول عودي + استرداد أخطاء)
-│   ├── SemanticAnalyzer.cs      # المحلل الدلالي وجداول النطاقات
-│   ├── IntermediateCodeGenerator.cs  # مولّد الكود الوسيط TAC
-│   ├── AssemblyGenerator.cs     # مولّد Assembly x86 و .NET IL
-│   ├── Interpreter.cs           # المفسّر الشجري (--run)
+├── compilers_l/                 # Compiler + interpreter (Console, net6.0)
+│   ├── Lexer.cs                 # Lexical analyzer
+│   ├── Parser.cs                # Parser (recursive descent + error recovery)
+│   ├── SemanticAnalyzer.cs      # Semantic analyzer and scoped symbol tables
+│   ├── IntermediateCodeGenerator.cs  # TAC intermediate code generator
+│   ├── AssemblyGenerator.cs     # x86 assembly and .NET IL generator
+│   ├── Interpreter.cs           # Tree-walking interpreter (--run)
 │   ├── SymbolTable.cs · Symbol.cs · Node.cs · Token.cs · TokenType.cs
-│   ├── Program.cs               # واجهة سطر الأوامر وبروتوكول --json-output
+│   ├── Program.cs               # CLI and --json-output protocol
 │   └── compilers_l.csproj
-├── ArabicCompilerEditor/        # المحرر الرسومي PREXE-G11 (WinForms, net6.0-windows)
-│   ├── Form1.cs                 # منطق المحرر والتلوين والإكمال والترجمة والتشغيل
-│   ├── Form1.Designer.cs        # تخطيط الواجهة
+├── ArabicCompilerEditor/        # PREXE-G11 graphical editor (WinForms, net6.0-windows)
+│   ├── Form1.cs                 # Editor logic, highlighting, completion, compile and run
+│   ├── Form1.Designer.cs        # UI layout
 │   ├── Program.cs
 │   └── ArabicCompilerEditor.csproj
 ├── installer/
-│   ├── Build-Setup.ps1          # بناء المثبّت كاملًا دون إنترنت
-│   ├── SetupStub.cs             # برنامج التثبيت (يفكّ حزمة ZIP الملحقة)
-│   ├── package/                 # Install.bat · Uninstall.bat · ملفات الحزمة
+│   ├── Build-Setup.ps1          # Builds the full installer offline
+│   ├── SetupStub.cs             # Installer stub (extracts the appended ZIP)
+│   ├── package/                 # Install.bat · Uninstall.bat · package files
 │   └── README.md
 ├── release/
-│   ├── test_programs/           # 12 برنامج اختبار .arb
-│   ├── output.asm · output.il   # نموذج مخرجات مولّدة
-│   └── README.txt               # دليل النسخة المحمولة
-├── docs/assets/                 # صور ورسوم التوثيق (ومصادرها في src/)
-├── README.md
+│   ├── test_programs/           # 12 .arb test programs
+│   ├── output.asm · output.il   # Sample generated output
+│   └── README.txt               # Portable edition guide
+├── docs/assets/                 # Documentation images and diagrams (sources in src/)
+├── README.md                    # English README (this file)
+├── README.ar.md                 # Arabic README
 └── LICENSE
 ```
 
 </div>
 
-> **أين الملفات التنفيذية؟** لا تُحفظ ملفات `.exe` داخل Git (بعضها يتجاوز حد GitHub البالغ 100MB للملف الواحد)؛ تجدها جاهزة للتحميل في [صفحة الإصدارات](https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest): المثبّت، المحرر، والمترجم.
+> **Where are the executables?** `.exe` files are not stored in Git (some exceed GitHub's 100 MB per-file limit); they are ready to download from the [Releases page](https://github.com/muhamedaldias/arabic-compiler-g11/releases/latest): the installer, the editor, and the compiler.
 
 ---
 
 <a id="build"></a>
 
-## 🛠️ البناء من المصدر
+## 🛠️ Building from Source
 
-**المتطلبات:**
+**Requirements:**
 
 - Windows 10/11 (x64).
-- .NET SDK (المشروع يستهدف `net6.0`، ويعمل البناء مع SDK 6 أو أحدث).
-- لتوليد EXE من IL: `ilasm.exe` المدمج مع ويندوز.
-- لبناء المثبّت: `csc.exe` المدمج مع .NET Framework 4 (متوفر في ويندوز).
+- .NET SDK (the project targets `net6.0`, and builds with SDK 6 or newer).
+- To produce an EXE from IL: the `ilasm.exe` bundled with Windows.
+- To build the installer: the `csc.exe` bundled with .NET Framework 4 (available on Windows).
 
-**1) بناء المترجم:**
+**1) Build the compiler:**
 
 <div dir="ltr" align="left">
 
@@ -428,7 +431,7 @@ dotnet build compilers_l\compilers_l.csproj -c Release
 
 </div>
 
-**2) نشر المترجم كملف تنفيذي واحد (self-contained):**
+**2) Publish the compiler as a single self-contained executable:**
 
 <div dir="ltr" align="left">
 
@@ -439,7 +442,7 @@ dotnet publish compilers_l\compilers_l.csproj -c Release -r win-x64 --self-conta
 
 </div>
 
-**3) بناء المحرر:**
+**3) Build the editor:**
 
 <div dir="ltr" align="left">
 
@@ -449,9 +452,9 @@ dotnet build ArabicCompilerEditor\ArabicCompilerEditor.csproj -c Release
 
 </div>
 
-> **ملاحظة:** النسخة المبنية من المحرر متاحة وجاهزة في صفحة الإصدارات. مصدر المحرر الحالي يحتاج استكمال الدالتين `HasDotnetSdk` و`RunViaCompiler` (المستدعيتين في `Form1.cs`) قبل إعادة بنائه من المصدر.
+> **Note:** A built version of the editor is available and ready on the Releases page. The current editor source still needs the two methods `HasDotnetSdk` and `RunViaCompiler` (called from `Form1.cs`) completed before it can be rebuilt from source.
 
-**4) بناء المثبّت كاملًا (دون إنترنت):**
+**4) Build the full installer (offline):**
 
 <div dir="ltr" align="left">
 
@@ -461,50 +464,50 @@ powershell -ExecutionPolicy Bypass -File installer\Build-Setup.ps1
 
 </div>
 
-يقوم السكريبت بنشر المشروعين، ضغط الحزمة، ترجمة `SetupStub.cs` عبر `csc.exe`، ثم إلحاق الـ ZIP بنهاية الـ Stub مع 8 بايت إزاحة. راجع [`installer/README.md`](installer/README.md) للتفاصيل.
+The script publishes both projects, compresses the package, compiles `SetupStub.cs` with `csc.exe`, and then appends the ZIP to the end of the stub with an 8-byte offset. See [`installer/README.md`](installer/README.md) for details.
 
-> **ملاحظة:** `Build-Setup.ps1` ينسخ الاختبارات من المسار `test_programs\*.arb` (غير موجود في جذر المستودع)؛ صحّح السطر إلى `release\test_programs\*.arb` قبل تشغيله.
+> **Note:** `Build-Setup.ps1` copies the tests from the path `test_programs\*.arb` (which does not exist at the repository root); fix that line to `release\test_programs\*.arb` before running it.
 
 ---
 
 <a id="roadmap"></a>
 
-## 🗺️ خارطة الطريق والقيود المعروفة
+## 🗺️ Roadmap & Known Limitations
 
-نفضّل أن نكون صريحين بشأن ما هو مكتمل وما هو قيد التطوير:
+We prefer to be honest about what is complete and what is still a work in progress:
 
-**قيود معروفة حاليًا:**
+**Known limitations today:**
 
-- **توليد EXE عبر IL:** يدعم حاليًا البرامج المعتمدة على الأعداد الصحيحة والعمليات البسيطة؛ البرامج التي تستخدم الإجراءات أو القوائم أو السجلات أو القسمة الحقيقية أو الأس أو النصوص تُعلَّم بحالة `skipped(reason)` وتبقى قابلة للتنفيذ عبر `--run`. كما أن التحويل النهائي إلى EXE يتم يدويًا عبر `ilasm.exe`.
-- **كود Assembly x86:** مخرج نصي تعليمي يوضّح بنية الترجمة، وليس كودًا قابلًا للتجميع المباشر بعد.
-- **مصدر المحرر:** يحتاج إلى استكمال الدالتين المذكورتين أعلاه لإعادة البناء من المصدر؛ النسخة الجاهزة في الإصدارات تعمل.
-- **الاستدعاء الأمامي للإجراءات:** المحلل الدلالي يفحص جسم كل إجراء عند تعريفه، لذا فإن استدعاء إجراء معرّف لاحقًا يحتاج إلى تعريفه أولًا.
-- **فتح ملفات `.arb` من خارج المحرر:** النقر المزدوج على الملف يفتح المحرر فقط؛ لأنه لا يقرأ وسائط سطر الأوامر بعد، فتُفتح الملفات من داخل المحرر.
-- **سكربت بناء المثبّت:** ينسخ الاختبارات من `test_programs\*.arb` (مسار غير موجود في جذر المستودع) بدلًا من `release\test_programs\*.arb`، ويحتاج تصحيحًا بسطر واحد قبل تشغيله.
-- **نهاية البرنامج:** الرموز الزائدة بعد النقطة النهائية `.` تُتجاهل بصمت.
+- **EXE generation via IL:** currently supports integer-based programs with simple operations; programs that use procedures, lists, records, real division, exponentiation, or strings are marked `skipped(reason)` and remain executable through `--run`. The final conversion to an EXE is also done manually via `ilasm.exe`.
+- **x86 assembly output:** educational text output that illustrates the structure of code generation, not yet directly assemblable code.
+- **Editor source:** needs the two methods above completed before it can be rebuilt from source; the ready-made build on the Releases page works.
+- **Forward procedure calls:** the semantic analyzer checks each procedure body at its declaration, so calling a procedure defined later requires defining it first.
+- **Opening `.arb` files from outside the editor:** double-clicking a file only launches the editor; because it does not read command-line arguments yet, files are opened from inside the editor.
+- **Installer build script:** copies the tests from `test_programs\*.arb` (a path that does not exist at the repository root) instead of `release\test_programs\*.arb`, and needs a one-line fix before running.
+- **End of program:** extra tokens after the final dot `.` are silently ignored.
 
-**على خارطة الطريق:**
+**On the roadmap:**
 
-- [ ] توسيع مولّد IL ليشمل الإجراءات والقوائم والسجلات والقسمة الحقيقية والنصوص، ثم أتمتة توليد EXE عبر `ilasm`.
-- [ ] تحويل Assembly x86 إلى كود قابل للتجميع (دوال طباعة/قراءة، معرّفات متوافقة، وقسمة حقيقية).
-- [ ] تحسين المحلل الدلالي: تسجيل الإجراءات قبل فحص أجسامها، وإبقاء رموز النطاقات المحلية في جدول الرموز المصدَّر.
-- [ ] توحيد مسار «تشغيل» في المحرر على `compilers_l.exe --run`، ودعم فتح ملف `.arb` من سطر الأوامر، وتصحيح تظليل أسطر الأخطاء.
-- [ ] إضافة تكامل مستمر (CI) يشغّل بناء المترجم وبرامج الاختبار الـ12 في كل تغيير.
+- [ ] Extend the IL generator to cover procedures, lists, records, real division, and strings, then automate EXE generation through `ilasm`.
+- [ ] Turn the x86 assembly into assemblable code (print/read routines, compatible identifiers, and real division).
+- [ ] Improve the semantic analyzer: register procedures before checking their bodies, and keep local-scope symbols in the exported symbol table.
+- [ ] Unify the editor's "Run" path onto `compilers_l.exe --run`, support opening an `.arb` file from the command line, and fix error-line highlighting.
+- [ ] Add continuous integration (CI) that builds the compiler and runs the 12 test programs on every change.
 
 ---
 
 <a id="contributing"></a>
 
-## 🤝 المساهمة
+## 🤝 Contributing
 
-المساهمات والأفكار مرحّب بها! سواء كنت تصلح خطأً أو تضيف ميزة لغوية أو تحسّن التوثيق:
+Contributions and ideas are welcome! Whether you are fixing a bug, adding a language feature, or improving the documentation:
 
-1. اعمل Fork للمستودع.
-2. أنشئ فرعًا لميزتك: `git checkout -b feature/my-feature`.
-3. أجرِ تعديلك، وأضف أو حدّث برنامج اختبار `.arb` إن أمكن.
-4. افتح Pull Request مع وصف واضح للتغيير والنتيجة المتوقعة.
+1. Fork the repository.
+2. Create a branch for your feature: `git checkout -b feature/my-feature`.
+3. Make your change, and add or update an `.arb` test program if possible.
+4. Open a pull request with a clear description of the change and the expected result.
 
-قبل الإرسال، تأكد من نجاح البناء:
+Before submitting, make sure the build succeeds:
 
 <div dir="ltr" align="left">
 
@@ -518,15 +521,13 @@ dotnet build compilers_l\compilers_l.csproj -c Release
 
 <a id="license"></a>
 
-## 📄 الترخيص
+## 📄 License
 
-هذا المشروع مرخّص تحت [MIT License](LICENSE) — يمكنك استخدامه وتعديله وتوزيعه مع حفظ حقوق النشر والنص الأصلي للترخيص.
+This project is licensed under the [MIT License](LICENSE) — you may use, modify, and distribute it as long as you keep the copyright notice and the original license text.
 
 ---
 
 <p align="center">
-  <sub>صُنع بـ ❤️ ضمن مشروع مقرر المترجمات — المجموعة G11</sub><br/>
-  <sub>إذا أعجبك المشروع، لا تنسَ منحه ⭐ — فذلك يساعد الآخرين على اكتشافه.</sub>
+  <sub>Built with ❤️ for our Compilers course project — Team G11</sub><br/>
+  <sub>If you like the project, don't forget to give it a ⭐ — it helps others discover it.</sub>
 </p>
-
-</div>
