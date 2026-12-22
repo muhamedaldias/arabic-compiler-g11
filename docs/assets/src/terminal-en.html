@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1120px; height: 432px; overflow: hidden; background: transparent; }
+  body { font-family: "Cascadia Mono", "Consolas", "Noto Sans Arabic", monospace; }
+  .win {
+    position: relative;
+    width: 1120px; height: 432px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #12121d 0%, #0c0c15 100%);
+    border: 1px solid rgba(205,214,244,.14);
+    box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+    display: flex; flex-direction: column;
+  }
+  .glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(520px 280px at 10% 0%, rgba(166,227,161,.09), transparent 62%),
+      radial-gradient(520px 300px at 100% 100%, rgba(137,180,250,.10), transparent 62%);
+  }
+  .titlebar {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 20px 13px;
+    background: rgba(255,255,255,.035);
+    border-bottom: 1px solid rgba(205,214,244,.08);
+  }
+  .dots { display: flex; gap: 8px; margin-right: 4px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: #f38ba8; }
+  .dots i:nth-child(2) { background: #f9e2af; }
+  .dots i:nth-child(3) { background: #a6e3a1; }
+  .title {
+    font-family: "Cascadia Mono", "Noto Sans Arabic", monospace;
+    font-size: 14px; color: #8f96b3; letter-spacing: .2px;
+  }
+  .badge {
+    margin-left: auto;
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 1.2px; color: #a6e3a1;
+    padding: 4px 12px 4px; border-radius: 999px;
+    background: rgba(166,227,161,.10);
+    border: 1px solid rgba(166,227,161,.28);
+  }
+  .term {
+    position: relative; z-index: 1;
+    flex: 1;
+    padding: 20px 26px 18px;
+    font-size: 18px; line-height: 1.62;
+    color: #cdd6f4;
+    white-space: pre;
+    overflow: hidden;
+  }
+  .ps { color: #89b4fa; font-weight: 700; }
+  .pth { color: #94e2d5; }
+  .cmd { color: #f5f5fa; }
+  .arg { color: #f9e2af; }
+  .flag { color: #cba6f7; }
+  .ok { color: #a6e3a1; font-weight: 700; }
+  .dim { color: #6c7086; }
+  .outmark { color: #cba6f7; font-weight: 700; }
+  .num { color: #a6e3a1; font-weight: 700; }
+  .gap { height: 12px; }
+  .cursor {
+    display: inline-block; width: 10px; height: 20px; vertical-align: -3px;
+    background: #89b4fa; margin-left: 4px; border-radius: 2px;
+    box-shadow: 0 0 12px rgba(137,180,250,.6);
+  }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="glow"></div>
+  <div class="titlebar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="title">compilers_l.exe — G11 CLI · PowerShell</div>
+    <div class="badge">G11 · CLI</div>
+  </div>
+  <div class="term"><span class="ps">PS</span> <span class="pth">C:\ArabicCompiler&gt;</span> <span class="cmd">.\compilers_l.exe</span> <span class="arg">test_programs\10_المضروب.arb</span> <span class="flag">--run</span>
+<span class="outmark">=== مخرجات البرنامج ===</span>
+<span class="num">120</span>
+<div class="gap"></div><span class="ps">PS</span> <span class="pth">C:\ArabicCompiler&gt;</span> <span class="cmd">.\compilers_l.exe</span> <span class="arg">test_programs\12_تمرير_بالمرجع.arb</span> <span class="flag">--run</span>
+<span class="outmark">=== مخرجات البرنامج ===</span>
+<span class="num">8</span>
+<span class="num">3</span>
+<div class="gap"></div><span class="ps">PS</span> <span class="pth">C:\ArabicCompiler&gt;</span> <span class="cmd">.\compilers_l.exe</span> <span class="arg">test_programs\11_قوائم_وسجلات.arb</span> <span class="flag">--json-output</span> <span class="arg">out</span>
+<span class="ok">OK:0;exe=skipped(unsupported_arrays)</span>
+<div class="gap"></div><span class="ps">PS</span> <span class="pth">C:\ArabicCompiler&gt;</span> <span class="cursor"></span></div>
+</div>
+</body>
+</html>

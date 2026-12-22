@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1120px; height: 900px; overflow: hidden; background: transparent; }
+  body { font-family: "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; }
+  .panel {
+    position: relative;
+    width: 1120px; height: 900px;
+    padding: 38px 44px 30px;
+    background:
+      radial-gradient(620px 360px at 8% 0%, rgba(137,180,250,.18), transparent 62%),
+      radial-gradient(560px 380px at 96% 100%, rgba(203,166,247,.16), transparent 62%),
+      linear-gradient(145deg, #0c0c15 0%, #11111b 50%, #15151f 100%);
+    border: 1px solid rgba(205,214,244,.13);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(205,214,244,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(205,214,244,.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 10%, transparent 78%);
+            mask-image: radial-gradient(ellipse at 50% 30%, black 10%, transparent 78%);
+    pointer-events: none;
+  }
+  .topbar {
+    position: relative;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase;
+    color: #89b4fa;
+    padding: 6px 14px 6px;
+    border-radius: 999px;
+    background: rgba(137,180,250,.10);
+    border: 1px solid rgba(137,180,250,.28);
+    margin-bottom: 12px;
+  }
+  .kicker i { width: 8px; height: 8px; border-radius: 50%; background: #89b4fa; box-shadow: 0 0 12px #89b4fa; }
+  h2 {
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-weight: 700; font-size: 38px; line-height: 1.12; color: #f5f5fa;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+  }
+  h2 .grad {
+    background: linear-gradient(100deg, #89b4fa, #cba6f7 60%, #f5c2e7);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin-top: 7px; font-size: 17.5px; color: #a6adc8; line-height: 1.5; }
+  .legend {
+    flex: 0 0 auto; display: flex; gap: 9px; margin-top: 6px;
+  }
+  .legend .lg {
+    text-align: center; padding: 9px 14px 10px; border-radius: 14px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  }
+  .legend .num { font-family: "Cascadia Mono", monospace; font-size: 23px; font-weight: 700; color: #89b4fa; line-height: 1.1; direction: ltr; }
+  .legend .lbl { font-size: 12.5px; color: #a6adc8; margin-top: 2px; }
+  .timeline { position: relative; display: flex; flex-direction: column; gap: 11px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 22px; top: 20px; bottom: 20px; width: 2px;
+    background: linear-gradient(180deg, rgba(137,180,250,.6), rgba(203,166,247,.55) 35%, rgba(249,226,175,.5) 55%, rgba(243,139,168,.5) 75%, rgba(166,227,161,.6));
+    opacity: .45;
+    z-index: 0;
+  }
+  .stage { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
+  .node {
+    flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Cascadia Mono", monospace; font-size: 15px; font-weight: 700;
+    color: #11111b; direction: ltr;
+    box-shadow: 0 0 0 5px #10101a, 0 0 22px var(--glow);
+  }
+  .card {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 16px 10px 18px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,.048), rgba(255,255,255,.026));
+    border: 1px solid rgba(205,214,244,.085);
+    min-height: 75px;
+  }
+  .ico {
+    flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--tint);
+    border: 1px solid var(--edge);
+    color: var(--c);
+  }
+  .ico svg { width: 21px; height: 21px; }
+  .main { flex: 1; min-width: 0; }
+  .title-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: nowrap; }
+  .title { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-weight: 600; font-size: 21px; color: #f5f5fa; line-height: 1.25; white-space: nowrap; }
+  .file { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 12.5px; color: #7f849c; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+  .desc { margin-top: 1px; font-size: 15px; color: #a6adc8; line-height: 1.45; white-space: nowrap; }
+  .out {
+    flex: 0 0 auto; text-align: right; padding-left: 16px;
+    border-left: 1px dashed rgba(205,214,244,.14);
+    margin-left: 4px;
+  }
+  .out .ol { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 600; color: #6c7086; margin-bottom: 1px; letter-spacing: 1.2px; text-transform: uppercase; }
+  .out .ov { font-size: 14px; color: var(--c); font-weight: 600; white-space: nowrap; }
+  .out .ov code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 12.5px; font-weight: 500; direction: ltr; unicode-bidi: isolate; background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 5px; }
+  .footer {
+    position: relative;
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 14px; padding-left: 60px;
+    font-size: 14.5px; color: #9399b2;
+  }
+  .footer .dot { width: 6px; height: 6px; border-radius: 50%; background: #a6e3a1; box-shadow: 0 0 10px rgba(166,227,161,.8); flex: 0 0 auto; }
+  .footer code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 13px; color: #a6e3a1; direction: ltr; unicode-bidi: isolate; background: rgba(166,227,161,.09); border: 1px solid rgba(166,227,161,.2); padding: 1px 7px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="grid"></div>
+  <div class="topbar">
+    <div>
+      <div class="kicker"><i></i> Compilation pipeline</div>
+      <h2>From <span class="grad">Arabic source</span> to execution</h2>
+      <div class="sub">Seven independent stations — one clear responsibility and inspectable output each.</div>
+    </div>
+    <div class="legend">
+      <div class="lg"><div class="num">6</div><div class="lbl">compile stages</div></div>
+      <div class="lg"><div class="num">12</div><div class="lbl">test programs</div></div>
+      <div class="lg"><div class="num">100M</div><div class="lbl">step limit</div></div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <!-- 01 -->
+    <div class="stage" style="--c:#89b4fa; --tint:rgba(137,180,250,.14); --edge:rgba(137,180,250,.35); --glow:rgba(137,180,250,.35)">
+      <div class="node" style="background:linear-gradient(145deg,#89b4fa,#b4befe)">01</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">Source text</span><span class="file">program.arb</span></div>
+          <div class="desc">A pure Arabic source file: keywords, comments, strings, and digits.</div>
+        </div>
+        <div class="out"><div class="ol">Input</div><div class="ov">Raw UTF-8 source</div></div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="stage" style="--c:#cba6f7; --tint:rgba(203,166,247,.14); --edge:rgba(203,166,247,.35); --glow:rgba(203,166,247,.32)">
+      <div class="node" style="background:linear-gradient(145deg,#cba6f7,#f5c2e7)">02</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">Lexer</span><span class="file">Lexer.cs</span></div>
+          <div class="desc">Splits text into tokens with positions; normalizes diacritics and Arabic digits.</div>
+        </div>
+        <div class="out"><div class="ol">Output</div><div class="ov"><code>Tokens</code></div></div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="stage" style="--c:#f9e2af; --tint:rgba(249,226,175,.13); --edge:rgba(249,226,175,.32); --glow:rgba(249,226,175,.25)">
+      <div class="node" style="background:linear-gradient(145deg,#f9e2af,#fab387)">03</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">Parser</span><span class="file">Parser.cs</span></div>
+          <div class="desc">Recursive descent builds the AST, recovering from errors to keep checking.</div>
+        </div>
+        <div class="out"><div class="ol">Output</div><div class="ov">AST <code>Node.cs</code></div></div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="stage" style="--c:#fab387; --tint:rgba(250,179,135,.13); --edge:rgba(250,179,135,.32); --glow:rgba(250,179,135,.25)">
+      <div class="node" style="background:linear-gradient(145deg,#fab387,#f38ba8)">04</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">Semantic analyzer</span><span class="file">SemanticAnalyzer.cs</span></div>
+          <div class="desc">Scoped symbol tables, type and declaration checks, and warnings.</div>
+        </div>
+        <div class="out"><div class="ol">Output</div><div class="ov">Symbol table + diagnostics</div></div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="stage" style="--c:#f38ba8; --tint:rgba(243,139,168,.13); --edge:rgba(243,139,168,.32); --glow:rgba(243,139,168,.25)">
+      <div class="node" style="background:linear-gradient(145deg,#f38ba8,#eba0ac)">05</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">Intermediate code</span><span class="file">IntermediateCodeGenerator.cs</span></div>
+          <div class="desc">Lowers the AST into three-address code (TAC) instructions.</div>
+        </div>
+        <div class="out"><div class="ol">Output</div><div class="ov"><code>TAC</code></div></div>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="stage" style="--c:#94e2d5; --tint:rgba(148,226,213,.13); --edge:rgba(148,226,213,.32); --glow:rgba(148,226,213,.25)">
+      <div class="node" style="background:linear-gradient(145deg,#94e2d5,#a6e3a1)">06</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="10" y="10" width="4" height="4"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">Assembly generator</span><span class="file">AssemblyGenerator.cs</span></div>
+          <div class="desc">Emits textual x86 assembly and .NET IL for a supported subset.</div>
+        </div>
+        <div class="out"><div class="ol">Output</div><div class="ov">x86 + <code>.NET IL</code></div></div>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="stage" style="--c:#a6e3a1; --tint:rgba(166,227,161,.14); --edge:rgba(166,227,161,.36); --glow:rgba(166,227,161,.3)">
+      <div class="node" style="background:linear-gradient(145deg,#a6e3a1,#94e2d5)">07</div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5-12-7.5z"/></svg>
+        </div>
+        <div class="main">
+          <div class="title-line"><span class="title">Interpreter — execution</span><span class="file">Interpreter.cs</span></div>
+          <div class="desc">Runs the AST after checks pass — procedures, lists, records, by-reference.</div>
+        </div>
+        <div class="out"><div class="ol">Output</div><div class="ov">Immediate run <code>--run</code></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="dot"></span>
+    <span>Every station is independent and testable — export all textual outputs with <code>--json-output DIR</code></span>
+  </div>
+</div>
+</body>
+</html>
