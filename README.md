@@ -302,14 +302,12 @@
 <div dir="ltr" align="left">
 
 ```powershell
-# تنفيذ برنامج المضروب مباشرةً
 .\compilers_l.exe test_programs\10_المضروب.arb --run
-
-# === مخرجات البرنامج ===
-# 120
 ```
 
 </div>
+
+مثال أعلاه ينفّذ `10_المضروب.arb` (يحسب مضروب 5) ويطبع مخرجاته ضمن قسم «مخرجات البرنامج» — الناتج `120`.
 
 > **توليد ملف EXE من كود IL:** عند نجاح الترجمة يُكتب كود IL في `il_code.txt`. لتحويله إلى ملف تنفيذي باستخدام `ilasm.exe` المدمج مع ويندوز:
 >
@@ -435,7 +433,8 @@ dotnet build compilers_l\compilers_l.csproj -c Release
 <div dir="ltr" align="left">
 
 ```powershell
-dotnet publish compilers_l\compilers_l.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+dotnet publish compilers_l\compilers_l.csproj -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
 ```
 
 </div>
